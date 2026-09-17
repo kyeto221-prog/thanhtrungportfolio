@@ -1,0 +1,27 @@
+# Thành Trung — Portfolio
+
+Selected student work by Thành Trung, a Graphic Design student at Greenwich Vietnam.
+
+## Projects and credits
+
+- **Vị Sớm:** group zine and TVC. Thành Trung designed Parts 1 and 3 of the zine and contributed the TVC idea. Motion design and animation were led by **Trịnh Hữu Hảo**.
+- **Lôi Đình:** individual academic concert poster series, designed by Thành Trung.
+- **AURA — Taste the Brand:** group magazine. The portfolio presents Thành Trung’s design for **Chapter 01 — Appetite, Brand & Culture**. Referenced article text, photography and brand identities belong to their respective creators.
+
+## Website
+
+A responsive static website made with HTML, CSS and JavaScript. No build step is required.
+
+- `index.html` — homepage, projects, about and contact
+- `case-study.html` / `case-study.js` — project case studies
+- `styles.css` — responsive styling
+- `assets/` — optimized project images and credited TVC
+
+GitHub Pages publishes the `main` branch from `/ (root)`.
+
+## Contact
+
+- Email: kevinbui.290837@gmail.com
+- Facebook: https://www.facebook.com/trung.bui.thanh.321600/
+
+Project artwork and third-party assets retain their original ownership. This repository is a portfolio presentation, not a license to reuse the artwork.
