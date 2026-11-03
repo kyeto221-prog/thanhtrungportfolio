@@ -25,3 +25,9 @@ GitHub Pages publishes the `main` branch from `/ (root)`.
 - Facebook: https://www.facebook.com/trung.bui.thanh.321600/
 
 Project artwork and third-party assets retain their original ownership. This repository is a portfolio presentation, not a license to reuse the artwork.
+
+## Shared profile link
+
+https://kyeto221-prog.github.io/thanhtrungportfolio/links/
+
+`links/index.html` is the shared landing page for the portfolio, supplied LinkedIn profile, graphic design CV and general remote resume. The two PDFs are in `documents/`; replace these files with later versions to keep the public links stable.
