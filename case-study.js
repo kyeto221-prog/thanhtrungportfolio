@@ -26,10 +26,53 @@ ${figure('aura-09','AURA Chapter 01 spread about simplicity in restaurant brandi
 ${figure('aura-13','AURA Chapter 01 spread combining reading columns, calligraphy and a restaurant photograph.','Chapter 01 · Spread 8.')}
 ${figure('aura-14','AURA Chapter 01 final spread with cafe photography and editorial columns.','Chapter 01 · Closing spread.')}
 </div></details><p class="source-credit">This is an academic editorial-layout project. Article text, photography and featured brand identities belong to their original credited creators; my contribution is the chapter design.</p></section>`;
+const peakyHero = `
+<figure class="project-film title-film">
+  <div class="sequence-player">
+  <video id="sequence" controls playsinline preload="none" poster="assets/peaky-chess.webp" aria-label="Peaky Blinders, alternate opening titles by Bùi Thành Trung" aria-describedby="sequence-caption">
+    <source src="assets/peaky-blinders-720.mp4" media="(max-width: 760px)" type="video/mp4">
+    <source src="assets/peaky-blinders.mp4" type="video/mp4">
+    <a href="assets/peaky-blinders.mp4">Open the film</a>
+  </video>
+  <button class="play-sequence" type="button" data-time="0" aria-controls="sequence"><span aria-hidden="true">▶</span> Play film · 01:01</button>
+  </div>
+  <figcaption class="film-credit" id="sequence-caption">An unofficial opening for Season 1 by Bùi Thành Trung. Music by Nick Cave &amp; The Bad Seeds, <em>Red Right Hand</em>.</figcaption>
+</figure>`;
+
+const moments = [
+  [0, 'street', 'Birmingham, 1919', 'I stretched a wall across the street to cut from a vanishing point to an overhead view of the canal.'],
+  [16, 'cover', 'Tommy’s entrance', 'I adjusted a 16-frame walk cycle on an existing horse rig. As the horse crosses the screen, Tommy’s name appears behind it.'],
+  [33, 'polly', 'From Ada to Polly', 'Ada’s pram uncovers her name. A swinging cross sweeps it away and brings Polly into the same space.'],
+  [45, 'pour', 'A shared pour', 'I animated the stream with Trim Paths. The rising liquid reveals John and Arthur together, then returns as a red drip before the title.']
+];
+const peakyBody = `
+<section class="story-section" aria-labelledby="peaky-idea">
+  <div><span class="eyebrow">THE IDEA</span><h2 id="peaky-idea">A cast of<br><span class="serif">objects.</span></h2></div>
+  <div class="story-copy">
+    <p>How do you introduce Tommy Shelby without showing his face? My first sketch used his flat cap. A walking horse gave me a way to bring his name on screen and a link to the family’s betting business.</p>
+    <p>I used the same approach for the rest of the cast. Campbell and Grace take their places among chess pieces. Each name arrives in two beats, with the actor first and the character second.</p>
+  </div>
+</section>
+<section class="scene-breakdown" aria-labelledby="peaky-scenes">
+  <div class="gallery-heading"><span class="eyebrow">PROCESS / PLAY BY SCENE</span><h2 id="peaky-scenes">How the credits move.</h2></div>
+  <div class="scene-grid">${moments.map(([time, image, name, description]) => `
+    <article>
+      <button type="button" data-time="${time}" aria-controls="sequence" aria-label="Play ${name} from ${time} seconds">
+        <img loading="lazy" src="assets/peaky-${image}.webp" width="960" height="540" alt="">
+        <span class="scene-time">▶ &nbsp;00:${String(time).padStart(2,'0')}</span>
+      </button>
+      <h3>${name}</h3><p>${description}</p>
+    </article>`).join('')}
+  </div>
+</section>
+<section class="contribution-note"><h2>Type &amp; texture</h2><p>I drew the scenes in Illustrator and animated them in After Effects. The sequence runs at 12 fps, but I stepped the credits down to 7 fps for a slight flicker. A worn paper texture ties the lettering to the silhouettes.</p></section>
+<p class="source-credit">Horse rig by <a href="https://dribbble.com/shots/2367550-Horse-Run-Walk-FREE-After-Effects-Rig" target="_blank" rel="noopener noreferrer">James Hazael</a> · Paper texture by <a href="https://texturelabs.org/textures/paper_163/" target="_blank" rel="noopener noreferrer">Texturelabs</a> · Typefaces are Roman Wood Type JNL and Bellerose Light.</p>`;
+
 const caseStudies = {
- 'vi-som': {title:'Vị Sớm',number:'01',kind:'TEAM PROJECT',description:"Hanoi's morning rituals, told through breakfast.",category:'Editorial & visual storytelling',role:'Zine Parts 1 & 3 · TVC idea',format:'A5 zine + collaborative TVC',hero:'vi-som-12-13',heroAlt:'A Vị Sớm zine spread showing Hanoi breakfast vendors and diners through warm collage.',heroCaption:'Part 1 · Zine spread designed by Thành Trung.',body:viSomBody,next:'loi-dinh',nextTitle:'Lôi Đình'},
- 'loi-dinh': {title:'Lôi Đình',number:'02',kind:'INDIVIDUAL PROJECT',description:'Three cities. One loud visual language.',category:'Poster & graphic design',role:'Concept & design · All three posters',format:'Three A1 concert posters',hero:'loi-dinh-01',heroAlt:'The Hanoi poster from the Lôi Đình rock concert concept series.',heroCaption:'Concert poster study · Individual student project.',body:loiDinhBody,next:'aura',nextTitle:'AURA — Taste the Brand'},
- 'aura': {title:'AURA',number:'03',kind:'TEAM PROJECT',description:'Taste the Brand — Chapter 01: Appetite, Brand & Culture.',category:'Editorial & typography',role:'Chapter 01 design',format:'Group magazine project',hero:'aura-06',heroAlt:'AURA chapter opener Appetite, Brand and Culture with red cafe chairs and white typography.',heroCaption:'Chapter 01 opener · Editorial design by Thành Trung.',body:auraBody,next:'vi-som',nextTitle:'Vị Sớm'}
+ 'peaky-blinders': {title:'Peaky Blinders',number:'01',kind:'STUDENT CONCEPT',description:'An alternate opening for Season 1. Each object reveals a name as it moves through the frame.',category:'Motion design',role:'Title design & animation',format:'01:01 · 1920 × 1080 · 12 fps',videoHero:peakyHero,body:peakyBody,next:'vi-som',nextTitle:'Vị Sớm'},
+ 'vi-som': {title:'Vị Sớm',number:'02',kind:'TEAM PROJECT',description:"Hanoi's morning rituals, told through breakfast.",category:'Editorial & visual storytelling',role:'Zine Parts 1 & 3 · TVC idea',format:'A5 zine + collaborative TVC',hero:'vi-som-12-13',heroAlt:'A Vị Sớm zine spread showing Hanoi breakfast vendors and diners through warm collage.',heroCaption:'Part 1 · Zine spread designed by Thành Trung.',body:viSomBody,next:'loi-dinh',nextTitle:'Lôi Đình'},
+ 'loi-dinh': {title:'Lôi Đình',number:'03',kind:'INDIVIDUAL PROJECT',description:'Three cities. One loud visual language.',category:'Poster & graphic design',role:'Concept & design · All three posters',format:'Three A1 concert posters',hero:'loi-dinh-01',heroAlt:'The Hanoi poster from the Lôi Đình rock concert concept series.',heroCaption:'Concert poster study · Individual student project.',body:loiDinhBody,next:'aura',nextTitle:'AURA — Taste the Brand'},
+ 'aura': {title:'AURA',number:'04',kind:'TEAM PROJECT',description:'Taste the Brand — Chapter 01: Appetite, Brand & Culture.',category:'Editorial & typography',role:'Chapter 01 design',format:'Group magazine project',hero:'aura-06',heroAlt:'AURA chapter opener Appetite, Brand and Culture with red cafe chairs and white typography.',heroCaption:'Chapter 01 opener · Editorial design by Thành Trung.',body:auraBody,next:'peaky-blinders',nextTitle:'Peaky Blinders'}
 };
 const params = new URLSearchParams(window.location.search);
 const originalKey = params.get('project');
@@ -44,6 +87,23 @@ if(!project){
  document.title=project.title+' — Thành Trung';
  document.querySelector('meta[name="description"]').content=project.description+' '+project.role+'.';
  document.body.classList.add('case-'+key);
- const hero = key==='loi-dinh' ? `<div class="poster-hero">${[1,2,3].map(n=>`<a href="assets/loi-dinh-0${n}.webp" target="_blank" rel="noopener noreferrer" aria-label="View Lôi Đình poster ${n} at full size"><img src="assets/loi-dinh-0${n}.webp" alt="Lôi Đình rock concert poster ${n}." width="1695" height="2400"></a>`).join('')}</div>` : `<figure class="case-real-hero"><img src="assets/${project.hero}.webp" alt="${project.heroAlt}" fetchpriority="high"><figcaption>${project.heroCaption}</figcaption></figure>`;
+ const hero = project.videoHero || (key==='loi-dinh' ? `<div class="poster-hero">${[1,2,3].map(n=>`<a href="assets/loi-dinh-0${n}.webp" target="_blank" rel="noopener noreferrer" aria-label="View Lôi Đình poster ${n} at full size"><img src="assets/loi-dinh-0${n}.webp" alt="Lôi Đình rock concert poster ${n}." width="1695" height="2400"></a>`).join('')}</div>` : `<figure class="case-real-hero"><img src="assets/${project.hero}.webp" alt="${project.heroAlt}" fetchpriority="high"><figcaption>${project.heroCaption}</figcaption></figure>`);
  container.innerHTML=`<section aria-labelledby="case-title"><div class="case-eyebrow"><span class="eyebrow">SELECTED WORK / ${project.number}</span><span class="project-kind">${project.kind}</span></div><h1 class="case-title" id="case-title">${project.title}</h1><p class="case-description">${project.description}</p><dl class="case-meta"><div><dt>Discipline</dt><dd>${project.category}</dd></div><div><dt>My role</dt><dd>${project.role}</dd></div><div><dt>Format</dt><dd>${project.format}</dd></div></dl>${hero}</section>${project.body}<nav class="case-next" aria-label="Other projects"><div><p>Next project</p><a href="case-study.html?project=${project.next}">${project.nextTitle}</a></div><a href="case-study.html?project=${project.next}" aria-label="View ${project.nextTitle}">↗</a></nav>`;
+
+ const film = document.getElementById('sequence');
+ if (film) {
+   const playButton = container.querySelector('.play-sequence');
+   film.addEventListener('play', () => { playButton.hidden = true; });
+   film.addEventListener('ended', () => { playButton.hidden = false; });
+   container.querySelectorAll('[data-time]').forEach(button => {
+     button.addEventListener('click', () => {
+       const seek = () => { film.currentTime = Number(button.dataset.time); };
+       if (film.readyState) seek();
+       else film.addEventListener('loadedmetadata', seek, {once:true});
+       film.focus({preventScroll:true});
+       film.scrollIntoView({block:'center', behavior:'instant'});
+       film.play().catch(() => { film.controls = true; });
+     });
+   });
+ }
 }

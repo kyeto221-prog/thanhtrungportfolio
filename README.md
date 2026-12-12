@@ -4,6 +4,8 @@ Selected student work by Thành Trung, a Graphic Design student at Greenwich Vie
 
 ## Projects and credits
 
+- **Peaky Blinders:** unofficial Season 1 opening titles by Bùi Thành Trung. Music by Nick Cave & The Bad Seeds. Horse rig by James Hazael, paper texture by Texturelabs. The 61-second film has 1080p and 720p versions and four scene links.
+
 - **Vị Sớm:** group zine and TVC. Thành Trung designed Parts 1 and 3 of the zine and contributed the TVC idea. Motion design and animation were led by **Trịnh Hữu Hảo**.
 - **Lôi Đình:** individual academic concert poster series, designed by Thành Trung.
 - **AURA — Taste the Brand:** group magazine. The portfolio presents Thành Trung’s design for **Chapter 01 — Appetite, Brand & Culture**. Referenced article text, photography and brand identities belong to their respective creators.

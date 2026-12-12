@@ -108,3 +108,49 @@
 .more-spreads summary{font-size:16px}
 }
 
+/* Peaky Blinders */
+.project-peaky{grid-column:1/-1}
+.peaky-art{aspect-ratio:2.25;background:#201f1e;container-type:inline-size}
+.peaky-art>img{width:100%;height:100%;object-fit:cover;object-position:50% 57%}
+.peaky-type{position:absolute;left:53%;top:46%;transform:translateY(-50%);font-size:10.2cqw;line-height:.9;font-weight:600;letter-spacing:-.07em;color:#f7f8f3}
+.peaky-type em{font-family:var(--serif);font-weight:400}
+.case-peaky-blinders .case-description{max-width:770px}
+.case-peaky-blinders .project-kind{white-space:nowrap}
+.case-peaky-blinders .case-meta{margin-bottom:24px}
+.title-film{margin:0}
+.sequence-player{position:relative}
+.play-sequence{position:absolute;top:clamp(10px,2vw,28px);left:clamp(10px,2vw,28px);background:var(--lime);color:var(--ink);border:0;border-radius:32px;font-size:clamp(12px,1.2vw,16px);padding:.7em 1.15em;cursor:pointer;font-weight:600}
+.play-sequence span{margin-right:.45em}
+.play-sequence:hover{background:var(--paper)}
+.title-film video{background:#171717;max-height:75vh;scroll-margin:0;object-fit:contain}
+.title-film video:focus-visible{outline:3px solid #718600;outline-offset:3px}
+.case-peaky-blinders .story-section{margin-top:50px}
+.scene-breakdown{border-top:1px solid var(--line);padding:45px 0 60px}
+.scene-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.scene-grid button{cursor:pointer;position:relative;display:block;overflow:hidden;width:100%;padding:0;border:none;background:#171717;border-radius:var(--radius)}
+.scene-grid img{display:block;width:100%;height:auto;transition:transform .3s}
+.scene-grid button:hover img{transform:scale(1.04)}
+.scene-time{position:absolute;left:10px;bottom:10px;padding:4px 9px;border-radius:18px;background:#151515ed;color:white;font-size:12px;font-variant-numeric:tabular-nums}
+.scene-grid button:is(:hover,:focus-visible) .scene-time{color:var(--ink);background:var(--lime)}
+.scene-grid h3{font-size:20px;font-weight:500;letter-spacing:-.025em;margin:16px 0 6px}
+.scene-grid p{font-size:15px;line-height:1.65;margin:0;color:var(--muted)}
+.source-credit a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1050px){.scene-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}}
+@media(max-width:760px){
+  .peaky-art{aspect-ratio:1.6}
+  .peaky-type{left:52%;top:43%;font-size:11cqw}
+  .peaky-art>img{object-position:17% center}
+  .peaky-art .project-view{padding:7px 11px;font-size:12px;gap:10px;bottom:10px;right:10px}
+  .peaky-art .art-index{top:10px;left:10px}
+  .case-peaky-blinders .case-eyebrow{gap:8px}
+  .case-peaky-blinders .project-kind{font-size:10px}
+  .case-peaky-blinders .case-title{font-size:clamp(38px,10.5vw,70px);margin-bottom:15px}
+  .case-peaky-blinders .case-description{margin-bottom:20px}
+  .case-peaky-blinders .case-meta{gap:8px;padding:15px 0}
+  .case-peaky-blinders .case-meta>div{display:flex;align-items:baseline;gap:10px}
+  .case-peaky-blinders .case-meta dt{width:75px;font-size:10px;margin:0;flex-shrink:0}
+  .case-peaky-blinders .case-meta dd{font-size:14px}
+  .case-peaky-blinders .story-section{margin-top:25px}
+}
+@media(max-width:560px){.scene-grid{grid-template-columns:1fr}}
+
