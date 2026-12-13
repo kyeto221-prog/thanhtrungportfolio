@@ -4,6 +4,8 @@ Selected student work by Thành Trung, a Graphic Design student at Greenwich Vie
 
 ## Projects and credits
 
+- **Hương Tích:** Hương Sơn on Silk, Bùi Thành Trung’s student packaging project. The prototype gallery, image comparison and structural studies use the December 2026 packaging project photographs and artwork. The flat carton is a development layout. The selected prototype uses a 720 mL bottle and 350 gsm Magic Touch H-White stock.
+
 - **Peaky Blinders:** unofficial Season 1 opening titles by Bùi Thành Trung. Music by Nick Cave & The Bad Seeds. Horse rig by James Hazael, paper texture by Texturelabs. The 61-second film has 1080p and 720p versions and four scene links.
 
 - **Vị Sớm:** group zine and TVC. Thành Trung designed Parts 1 and 3 of the zine and contributed the TVC idea. Motion design and animation were led by **Trịnh Hữu Hảo**.

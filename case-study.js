@@ -68,11 +68,105 @@ const peakyBody = `
 <section class="contribution-note"><h2>Type &amp; texture</h2><p>I drew the scenes in Illustrator and animated them in After Effects. The sequence runs at 12 fps, but I stepped the credits down to 7 fps for a slight flicker. A worn paper texture ties the lettering to the silhouettes.</p></section>
 <p class="source-credit">Horse rig by <a href="https://dribbble.com/shots/2367550-Horse-Run-Walk-FREE-After-Effects-Rig" target="_blank" rel="noopener noreferrer">James Hazael</a> · Paper texture by <a href="https://texturelabs.org/textures/paper_163/" target="_blank" rel="noopener noreferrer">Texturelabs</a> · Typefaces are Roman Wood Type JNL and Bellerose Light.</p>`;
 
+const packDir = 'assets/huong-tich/';
+const packViews = [
+  ['system', 'Bottle and carton', 'Amber apricot wine in a frosted bottle beside the matching Hương Tích carton.'],
+  ['front', 'Front panel', 'The product name sits in the pale sky above a mountain silhouette.'],
+  ['corner', 'Folded corner', 'Fine lines cross the fold of the carton above the mountain landscape.'],
+  ['back', 'Reverse panels', 'The landscape continues around the back of the folded carton.']
+];
+const packIntro = `
+<section class="pack-intro" aria-labelledby="case-title">
+  <div class="pack-heading">
+    <div class="case-eyebrow"><span class="eyebrow">SELECTED WORK / 01</span><span class="project-kind">STUDENT PROJECT</span></div>
+    <h1 class="case-title" id="case-title" lang="vi">Hương Tích</h1>
+    <p class="case-description">A gift carton and bottle label for Vietnamese apricot wine, inspired by the mountains of Hương Sơn and the silk of Phùng Xá.</p>
+    <dl class="pack-specs">
+      <div><dt>My role</dt><dd>Packaging design &amp; prototyping</dd></div>
+      <div><dt>Format</dt><dd>Label &amp; carton for a 720 mL bottle</dd></div>
+      <div><dt>Paper</dt><dd>Magic Touch H-White · 350 gsm</dd></div>
+    </dl>
+  </div>
+  <div class="pack-viewer" role="group" aria-label="Prototype photographs">
+    <a class="pack-photo" href="${packDir}system.webp" target="_blank" rel="noopener">
+      <img src="${packDir}system.webp" width="1350" height="1800" fetchpriority="high" alt="${packViews[0][2]}">
+      <span class="image-expand" aria-hidden="true">↗</span>
+    </a>
+    <div class="pack-controls">
+      ${packViews.map(([file,label],i)=>`<button type="button" data-view="${i}" aria-label="Show ${label}" aria-pressed="${i===0}"><img src="${packDir}${file}-sm.webp" width="45" height="60" alt=""></button>`).join('')}
+      <span aria-live="polite">01 / 04 · Bottle and carton</span>
+    </div>
+  </div>
+</section>`;
+
+const packBody = `
+<section class="story-section" aria-labelledby="pack-idea">
+  <div><span class="eyebrow">01 / VISUAL DIRECTION</span><h2 id="pack-idea">Hương Sơn<br><span class="serif">on silk.</span></h2></div>
+  <div class="story-copy">
+    <p>The bottle of Rượu Ông Đường apricot wine I started with came without a box. I wanted the experience of unwrapping it to feel like a journey along the water towards the Perfume Pagoda.</p>
+    <p>In Photoshop, I softened the light in a landscape photograph and added a woven texture inspired by Phùng Xá silk. I kept the ridge sharp enough to recognise it again on the bottle.</p>
+  </div>
+</section>
+<figure class="pack-compare">
+  <div class="pack-split">
+    <img src="${packDir}texture_after.webp" width="1600" height="1067" alt="The landscape in warm grey and muted green with a woven grain." loading="lazy">
+    <img class="pack-original" src="${packDir}texture_before.webp" width="1600" height="1067" alt="Original photograph of the mountains, trees and water under a grey sky." loading="lazy">
+    <span class="pack-before">Original</span><span class="pack-after">Silk treatment</span>
+    <span class="pack-divider" aria-hidden="true"></span>
+    <input type="range" min="0" max="100" value="50" aria-label="Compare original photograph with silk treatment" aria-valuetext="50% original">
+  </div>
+  <figcaption>Drag the divider to compare the original photograph with the silk effect I created in Photoshop.</figcaption>
+</figure>
+<section class="project-gallery" aria-labelledby="pack-wrap">
+  <div class="gallery-heading"><span class="eyebrow">02 / ARTWORK</span><h2 id="pack-wrap">One landscape, four folds.</h2>
+  <p>On my first folded sample, the mountain and the fine lines broke where the last panel met the first. I adjusted the wrap in Illustrator and checked the corner by hand. On the box, the name sits in the sky. On the smaller label, it moves down to the water.</p></div>
+  <div class="pack-art">
+    ${figure('huong-tich/flat','Unfolded Hương Tích carton showing the panorama across four panels and the circular neck opening.','Carton layout study · Four panels, neck support and folding base.')}
+    ${figure('huong-tich/label','Flat label with Hương Tích lettering in white over dark water.','Bottle label · The same ridge at a smaller scale.')}
+    ${figure('huong-tich/texture','A detail of the white rounded lettering and sweeping lines on the printed box.','Print detail · White lettering on textured stock.')}
+  </div>
+</section>
+<section class="project-gallery" aria-labelledby="pack-fit">
+  <div class="gallery-heading"><span class="eyebrow">03 / PROTOTYPING</span><h2 id="pack-fit">Folding around the bottle.</h2>
+  <p>The taped seam on my first 350 gsm sample pulled apart. Two 300 gsm papers felt too thin. I tested overlapping base flaps on 420 gsm stock and added a circular panel to steady the neck. For the final prototype I chose 350 gsm Magic Touch H-White for the way it folded and felt in the hand.</p></div>
+  <div class="pack-trials">
+    ${figure('huong-tich/three_print_tests','Three early carton samples with different treatments of the sky and linework beside the original bottle.','01 · Early print tests for contrast and line weight.')}
+    ${figure('huong-tich/latest_420gsm_base','The underside of a trial carton showing diagonal folds and interlocking bottom flaps.','02 · Overlapping bottom flaps on the 420 gsm trial.')}
+    ${figure('huong-tich/inside','Looking down into the open carton at the bottle cap and circular retaining panel.','03 · A circular insert locates the bottle neck.')}
+  </div>
+</section>
+<section class="pack-finish" aria-labelledby="pack-finish">
+  <div class="gallery-heading"><span class="eyebrow">04 / THE BOTTLE</span><h2 id="pack-finish">After unwrapping.</h2>
+  <p>Once the carton comes off, the amber wine frames the landscape. I left the neck clear so the colour of the drink stays visible above the label.</p></div>
+  ${figure('huong-tich/bottle','The full apricot wine bottle with a pale cap, clear neck and dark landscape label.','The 720 mL prototype.')}
+  ${figure('huong-tich/label-detail','Close view of the printed Hương Tích lettering near the base of the amber bottle.','The label on curved glass.')}
+</section>`;
+
+function setupPackaging() {
+  const photo = container.querySelector('.pack-photo');
+  const buttons = container.querySelectorAll('[data-view]');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const index = Number(button.dataset.view);
+    const [file,label,alt] = packViews[index];
+    photo.href = packDir + file + '.webp';
+    photo.querySelector('img').src = photo.href;
+    photo.querySelector('img').alt = alt;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    container.querySelector('.pack-controls span').textContent = '0' + (index+1) + ' / 04 · ' + label;
+  }));
+  const slider = container.querySelector('.pack-split input');
+  slider.addEventListener('input', () => {
+    slider.parentElement.style.setProperty('--split', slider.value + '%');
+    slider.setAttribute('aria-valuetext', slider.value + '% original');
+  });
+}
+
 const caseStudies = {
- 'peaky-blinders': {title:'Peaky Blinders',number:'01',kind:'STUDENT CONCEPT',description:'An alternate opening for Season 1. Each object reveals a name as it moves through the frame.',category:'Motion design',role:'Title design & animation',format:'01:01 · 1920 × 1080 · 12 fps',videoHero:peakyHero,body:peakyBody,next:'vi-som',nextTitle:'Vị Sớm'},
- 'vi-som': {title:'Vị Sớm',number:'02',kind:'TEAM PROJECT',description:"Hanoi's morning rituals, told through breakfast.",category:'Editorial & visual storytelling',role:'Zine Parts 1 & 3 · TVC idea',format:'A5 zine + collaborative TVC',hero:'vi-som-12-13',heroAlt:'A Vị Sớm zine spread showing Hanoi breakfast vendors and diners through warm collage.',heroCaption:'Part 1 · Zine spread designed by Thành Trung.',body:viSomBody,next:'loi-dinh',nextTitle:'Lôi Đình'},
- 'loi-dinh': {title:'Lôi Đình',number:'03',kind:'INDIVIDUAL PROJECT',description:'Three cities. One loud visual language.',category:'Poster & graphic design',role:'Concept & design · All three posters',format:'Three A1 concert posters',hero:'loi-dinh-01',heroAlt:'The Hanoi poster from the Lôi Đình rock concert concept series.',heroCaption:'Concert poster study · Individual student project.',body:loiDinhBody,next:'aura',nextTitle:'AURA — Taste the Brand'},
- 'aura': {title:'AURA',number:'04',kind:'TEAM PROJECT',description:'Taste the Brand — Chapter 01: Appetite, Brand & Culture.',category:'Editorial & typography',role:'Chapter 01 design',format:'Group magazine project',hero:'aura-06',heroAlt:'AURA chapter opener Appetite, Brand and Culture with red cafe chairs and white typography.',heroCaption:'Chapter 01 opener · Editorial design by Thành Trung.',body:auraBody,next:'peaky-blinders',nextTitle:'Peaky Blinders'}
+ 'huong-tich': {title:'Hương Tích',description:'Hương Sơn on Silk, a gift carton and bottle label for Vietnamese apricot wine.',role:'Packaging design and prototyping',intro:packIntro,body:packBody,setup:setupPackaging,next:'peaky-blinders',nextTitle:'Peaky Blinders'},
+ 'peaky-blinders': {title:'Peaky Blinders',number:'02',kind:'STUDENT CONCEPT',description:'An alternate opening for Season 1. Each object reveals a name as it moves through the frame.',category:'Motion design',role:'Title design & animation',format:'01:01 · 1920 × 1080 · 12 fps',videoHero:peakyHero,body:peakyBody,next:'vi-som',nextTitle:'Vị Sớm'},
+ 'vi-som': {title:'Vị Sớm',number:'03',kind:'TEAM PROJECT',description:"Hanoi's morning rituals, told through breakfast.",category:'Editorial & visual storytelling',role:'Zine Parts 1 & 3 · TVC idea',format:'A5 zine + collaborative TVC',hero:'vi-som-12-13',heroAlt:'A Vị Sớm zine spread showing Hanoi breakfast vendors and diners through warm collage.',heroCaption:'Part 1 · Zine spread designed by Thành Trung.',body:viSomBody,next:'loi-dinh',nextTitle:'Lôi Đình'},
+ 'loi-dinh': {title:'Lôi Đình',number:'04',kind:'INDIVIDUAL PROJECT',description:'Three cities. One loud visual language.',category:'Poster & graphic design',role:'Concept & design · All three posters',format:'Three A1 concert posters',hero:'loi-dinh-01',heroAlt:'The Hanoi poster from the Lôi Đình rock concert concept series.',heroCaption:'Concert poster study · Individual student project.',body:loiDinhBody,next:'aura',nextTitle:'AURA — Taste the Brand'},
+ 'aura': {title:'AURA',number:'05',kind:'TEAM PROJECT',description:'Taste the Brand — Chapter 01: Appetite, Brand & Culture.',category:'Editorial & typography',role:'Chapter 01 design',format:'Group magazine project',hero:'aura-06',heroAlt:'AURA chapter opener Appetite, Brand and Culture with red cafe chairs and white typography.',heroCaption:'Chapter 01 opener · Editorial design by Thành Trung.',body:auraBody,next:'huong-tich',nextTitle:'Hương Tích'}
 };
 const params = new URLSearchParams(window.location.search);
 const originalKey = params.get('project');
@@ -87,9 +181,14 @@ if(!project){
  document.title=project.title+' — Thành Trung';
  document.querySelector('meta[name="description"]').content=project.description+' '+project.role+'.';
  document.body.classList.add('case-'+key);
- const hero = project.videoHero || (key==='loi-dinh' ? `<div class="poster-hero">${[1,2,3].map(n=>`<a href="assets/loi-dinh-0${n}.webp" target="_blank" rel="noopener noreferrer" aria-label="View Lôi Đình poster ${n} at full size"><img src="assets/loi-dinh-0${n}.webp" alt="Lôi Đình rock concert poster ${n}." width="1695" height="2400"></a>`).join('')}</div>` : `<figure class="case-real-hero"><img src="assets/${project.hero}.webp" alt="${project.heroAlt}" fetchpriority="high"><figcaption>${project.heroCaption}</figcaption></figure>`);
- container.innerHTML=`<section aria-labelledby="case-title"><div class="case-eyebrow"><span class="eyebrow">SELECTED WORK / ${project.number}</span><span class="project-kind">${project.kind}</span></div><h1 class="case-title" id="case-title">${project.title}</h1><p class="case-description">${project.description}</p><dl class="case-meta"><div><dt>Discipline</dt><dd>${project.category}</dd></div><div><dt>My role</dt><dd>${project.role}</dd></div><div><dt>Format</dt><dd>${project.format}</dd></div></dl>${hero}</section>${project.body}<nav class="case-next" aria-label="Other projects"><div><p>Next project</p><a href="case-study.html?project=${project.next}">${project.nextTitle}</a></div><a href="case-study.html?project=${project.next}" aria-label="View ${project.nextTitle}">↗</a></nav>`;
+ let intro = project.intro;
+ if (!intro) {
+  const hero = project.videoHero || (key==='loi-dinh' ? `<div class="poster-hero">${[1,2,3].map(n=>`<a href="assets/loi-dinh-0${n}.webp" target="_blank" rel="noopener noreferrer" aria-label="View Lôi Đình poster ${n} at full size"><img src="assets/loi-dinh-0${n}.webp" alt="Lôi Đình rock concert poster ${n}." width="1695" height="2400"></a>`).join('')}</div>` : `<figure class="case-real-hero"><img src="assets/${project.hero}.webp" alt="${project.heroAlt}" fetchpriority="high"><figcaption>${project.heroCaption}</figcaption></figure>`);
+  intro=`<section aria-labelledby="case-title"><div class="case-eyebrow"><span class="eyebrow">SELECTED WORK / ${project.number}</span><span class="project-kind">${project.kind}</span></div><h1 class="case-title" id="case-title">${project.title}</h1><p class="case-description">${project.description}</p><dl class="case-meta"><div><dt>Discipline</dt><dd>${project.category}</dd></div><div><dt>My role</dt><dd>${project.role}</dd></div><div><dt>Format</dt><dd>${project.format}</dd></div></dl>${hero}</section>`;
+ }
+ container.innerHTML=`${intro}${project.body}<nav class="case-next" aria-label="Other projects"><div><p>Next project</p><a href="case-study.html?project=${project.next}">${project.nextTitle}</a></div><a href="case-study.html?project=${project.next}" aria-label="View ${project.nextTitle}">↗</a></nav>`;
 
+ project.setup?.();
  const film = document.getElementById('sequence');
  if (film) {
    const playButton = container.querySelector('.play-sequence');
