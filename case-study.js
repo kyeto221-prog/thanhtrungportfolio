@@ -145,20 +145,28 @@ const packBody = `
 function setupPackaging() {
   const photo = container.querySelector('.pack-photo');
   const buttons = container.querySelectorAll('[data-view]');
-  buttons.forEach(button => button.addEventListener('click', () => {
-    const index = Number(button.dataset.view);
-    const [file,label,alt] = packViews[index];
-    photo.href = packDir + file + '.webp';
-    photo.querySelector('img').src = photo.href;
-    photo.querySelector('img').alt = alt;
-    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-    container.querySelector('.pack-controls span').textContent = '0' + (index+1) + ' / 04 · ' + label;
-  }));
   const slider = container.querySelector('.pack-split input');
+  let index = 0;
+  function refreshLabels() {
+    const [, label, alt] = packViews[index];
+    const vi = document.documentElement.lang === 'vi';
+    photo.querySelector('img').alt = vi ? vietnamese[alt] : alt;
+    container.querySelector('.pack-controls span').textContent =
+      '0' + (index + 1) + ' / 04 · ' + (vi ? vietnamese[label] : label);
+    slider.setAttribute('aria-valuetext', slider.value + (vi ? '% ảnh gốc' : '% original'));
+  }
+  buttons.forEach(button => button.addEventListener('click', () => {
+    index = Number(button.dataset.view);
+    photo.href = packDir + packViews[index][0] + '.webp';
+    photo.querySelector('img').src = photo.href;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    refreshLabels();
+  }));
   slider.addEventListener('input', () => {
     slider.parentElement.style.setProperty('--split', slider.value + '%');
-    slider.setAttribute('aria-valuetext', slider.value + '% original');
+    refreshLabels();
   });
+  document.addEventListener('portfoliolanguage', refreshLabels);
 }
 
 const caseStudies = {
