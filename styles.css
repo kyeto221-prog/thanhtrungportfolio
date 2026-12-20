@@ -269,7 +269,7 @@ html:lang(vi) .serif,html:lang(vi) .about-statement .serif{font-family:"Times Ne
 .to-top:hover .contact-arrow{transform:translateY(-4px);background:var(--ink);color:var(--lime)}
 .email-group{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
 .email-address{user-select:all;font-size:clamp(16px,1.4vw,20px)}
-.copy-email{border:1px solid var(--ink);border-radius:30px;padding:9px 16px;min-height:40px;font:600 13px/1.4 var(--sans);color:var(--ink);background:transparent;cursor:pointer}
+.copy-email{border:1px solid var(--ink);border-radius:30px;padding:9px 16px;min-height:40px;font:600 13px/1.4 var(--sans);color:rgb(20 22 16 / 72%);background:transparent;cursor:pointer}
 .copy-email:hover,.copy-email:focus-visible{background:var(--ink);color:var(--lime)}
 .copy-result{font-size:14px}
 .copy-result:empty{display:none}
