@@ -9,7 +9,7 @@
 .topbar .eyebrow{margin-left:auto;margin-right:24px}
 .site-header nav{gap:clamp(16px,2.5vw,38px)}
 html:lang(vi) .hero h1{font-size:clamp(64px,8.6vw,136px);line-height:1.12;letter-spacing:-.043em}
-html:lang(vi) .serif{letter-spacing:-.045em}
+html:lang(vi) .serif{letter-spacing:-.035em}
 html:lang(vi) .about-statement,html:lang(vi) .story-section h2,html:lang(vi) .gallery-heading h2{line-height:1.23}
 html:lang(vi) .contact-heading h2{line-height:1.1}
 html:lang(vi) .project-status{flex-shrink:0}

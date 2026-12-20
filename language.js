@@ -1,11 +1,7 @@
 'use strict';
 (() => {
-  const storageKey = 'thanhtrungportfolio.language';
-  const current = new URL(location.href);
-  const requested = current.searchParams.get('lang');
-  let saved;
-  try { saved = localStorage.getItem(storageKey); } catch {}
-  const initial = ['en', 'vi'].includes(requested) ? requested : saved === 'vi' ? 'vi' : 'en';
+  // Bare links always start in English. Internal URLs carry the chosen language.
+  const initial = new URL(location.href).searchParams.get('lang') === 'vi' ? 'vi' : 'en';
 
   const picker = document.createElement('div');
   picker.className = 'language';
@@ -59,14 +55,12 @@
       url.searchParams.set('lang', lang);
       a.href = url.href;
     });
-    const cv = document.querySelector('[data-cv]');
-    if (cv) cv.href = cv.dataset[lang];
+    document.querySelectorAll('[data-cv]').forEach(cv => { cv.href = cv.dataset[lang]; });
     if (explicit) {
       const url = new URL(location.href);
       url.searchParams.set('lang', lang);
       history.replaceState(history.state,'',url);
     }
-    try { localStorage.setItem(storageKey,lang); } catch {}
     document.dispatchEvent(new CustomEvent('portfoliolanguage', {detail:lang}));
     if (anchor) window.scrollBy({top:anchor.getBoundingClientRect().top-top,behavior:'instant'});
   }

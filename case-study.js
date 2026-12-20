@@ -189,6 +189,7 @@ if(!project){
  document.title=project.title+' — Thành Trung';
  document.querySelector('meta[name="description"]').content=project.description+' '+project.role+'.';
  document.body.classList.add('case-'+key);
+ document.querySelector('.breadcrumb').href = './#' + key;
  let intro = project.intro;
  if (!intro) {
   const hero = project.videoHero || (key==='loi-dinh' ? `<div class="poster-hero">${[1,2,3].map(n=>`<a href="assets/loi-dinh-0${n}.webp" target="_blank" rel="noopener noreferrer" aria-label="View Lôi Đình poster ${n} at full size"><img src="assets/loi-dinh-0${n}.webp" alt="Lôi Đình rock concert poster ${n}." width="1695" height="2400"></a>`).join('')}</div>` : `<figure class="case-real-hero"><img src="assets/${project.hero}.webp" alt="${project.heroAlt}" fetchpriority="high"><figcaption>${project.heroCaption}</figcaption></figure>`);
